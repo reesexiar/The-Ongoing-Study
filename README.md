@@ -1,2 +1,2 @@
 # The-Ongoing-Study
-My personal blog
+## From The Journal
