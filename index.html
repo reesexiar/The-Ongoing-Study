@@ -6,124 +6,232 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="An archive of things learned, made, and observed.">
   <title>The Ongoing Study</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
 <header>
-  <a href="#" class="logo">The Ongoing Study<span>.</span></a>
+  <a href="index.html" class="logo">The Ongoing Study<span>.</span></a>
+
   <nav>
-    <a href="#workshop">Workshop</a>
     <a href="#visual">Visual Studies</a>
     <a href="#study">The Study</a>
-    <a href="#notes">Field Notes</a>
+    <a href="#principle">A Working Principle</a>
   </nav>
 </header>
 
 <main>
 
-<section class="hero">
-  <div>
-    <p class="eyebrow">NOTES · STUDIES · EXPERIMENTS · OBSERVATIONS</p>
-    <h1>A place for things<br><em>learned, made,</em><br>and observed.</h1>
-    <p class="description">
-      An evolving archive of ideas, creative work, technical experiments,
-      and the things worth looking at a little closer.
+  <!-- INTRODUCTION -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">NOTES · STUDIES · EXPERIMENTS · OBSERVATIONS</p>
+
+      <h1>
+        A place for things<br>
+        learned, made,<br>
+        <span>and observed.</span>
+      </h1>
+
+      <p class="description">
+        An evolving archive of ideas, creative work, technical
+        experiments, and the things worth looking at a little closer.
+      </p>
+
+      <a href="#journal" class="text-link">Enter the journal ↘</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="assets/images/IMG_0970.JPG" alt="A photograph from my collection">
+      <span>FIG. 01 — IN PROCESS</span>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section class="intro">
+    <p class="eyebrow">ABOUT THIS SPACE</p>
+
+    <p>
+      A personal notebook at the intersection of
+      <strong>technology, visual culture, and curiosity.</strong>
+      Still becoming; always collecting.
     </p>
-    <a href="#explore" class="text-link">Explore the journal ↘</a>
-  </div>
+  </section>
 
-  <div class="hero-image">
-    <img src="assets/images/IMG_0970.JPG" alt="A photograph from my collection">
-    <span>FIG. 01 — IN PROCESS</span>
-  </div>
-</section>
 
-<section class="intro">
-  <p class="eyebrow">ABOUT THIS SPACE</p>
-  <p>A personal notebook at the intersection of
-  <strong>technology, visual culture, and curiosity.</strong>
-  Still becoming; always collecting.</p>
-</section>
+  <!-- DAILY QUOTE -->
 
-<section id="explore" class="section">
-  <p class="eyebrow">THE ARCHIVE</p>
-  <h2>Explore by subject</h2>
+  <section class="daily-quote">
+    <p class="eyebrow">A THOUGHT FOR TODAY</p>
 
-  <div class="categories">
+    <blockquote id="dailyQuote">
+      "The important thing is to keep exploring."
+    </blockquote>
 
-    <a href="#workshop" class="category">
-      <span>01 / THE WORKSHOP</span>
-      <h3>The Workshop</h3>
-      <p>Projects, experiments, and the process of making.</p>
-      <b>↗</b>
-    </a>
+    <p class="quote-credit" id="quoteCredit">— The Ongoing Study</p>
+  </section>
 
-    <a href="#visual" class="category">
-      <span>02 / VISUAL STUDIES</span>
-      <h3>Visual Studies</h3>
-      <p>Photography, light, composition, and visual storytelling.</p>
-      <b>↗</b>
-    </a>
 
-    <a href="#study" class="category">
-      <span>03 / THE STUDY</span>
-      <h3>The Study</h3>
-      <p>Learning notes, research, and technical curiosities.</p>
-      <b>↗</b>
-    </a>
+  <!-- JOURNAL SECTIONS -->
 
-    <a href="#notes" class="category">
-      <span>04 / FIELD NOTES</span>
-      <h3>Field Notes</h3>
-      <p>Collected thoughts on music, cinema, history, and culture.</p>
-      <b>↗</b>
-    </a>
+  <section id="journal" class="section journal">
 
-  </div>
-</section>
+    <p class="eyebrow">A LIVING COLLECTION</p>
+    <h2>From the journal</h2>
 
-<section class="section journal">
-  <p class="eyebrow">A LIVING COLLECTION</p>
-  <h2>From the journal</h2>
 
-  <div class="posts">
+    <!-- VISUAL STUDIES -->
 
-    <article id="workshop">
-      <p class="eyebrow">THE WORKSHOP · 01</p>
-      <h3>Building through practice</h3>
-      <p>A space to document small builds, new tools, and what each experiment teaches along the way.</p>
+    <article class="journal-section" id="visual">
+
+      <a href="pages/visual-studies.html" class="section-title">
+        Visual Studies ↗
+      </a>
+
+      <p class="section-description">
+        Photography, light, composition, and visual storytelling.
+        An exploration of how we see and interpret the world.
+      </p>
+
+      <div class="latest-post">
+        <p class="eyebrow">LATEST ENTRY · VISUAL STUDIES</p>
+        <a href="posts/learning-to-look-closer.html">
+          Learning to look closer →
+        </a>
+      </div>
+
     </article>
 
-    <article id="visual">
-      <p class="eyebrow">VISUAL STUDIES · 02</p>
-      <h3>Learning to look closer</h3>
-      <p>Notes on framing, natural light, texture, and the details that make an image feel lived in.</p>
+
+    <!-- THE STUDY -->
+
+    <article class="journal-section" id="study">
+
+      <a href="pages/the-study.html" class="section-title">
+        The Study ↗
+      </a>
+
+      <p class="section-description">
+        Learning notes, research, technical curiosities, and
+        discoveries made along the way.
+      </p>
+
+      <div class="latest-post">
+        <p class="eyebrow">LATEST ENTRY · THE STUDY</p>
+        <a href="posts/notes-from-the-learning-process.html">
+          Notes from the learning process →
+        </a>
+      </div>
+
     </article>
 
-    <article id="study">
-      <p class="eyebrow">THE STUDY · 03</p>
-      <h3>Notes from the learning process</h3>
-      <p>A running record of concepts, tools, questions, and discoveries.</p>
+
+    <!-- WORKING PRINCIPLE -->
+
+    <article class="journal-section" id="principle">
+
+      <a href="pages/working-principle.html" class="section-title">
+        A Working Principle ↗
+      </a>
+
+      <p class="section-description">
+        Thoughts on growth, creativity, discipline, and the
+        philosophy behind the things I choose to pursue.
+      </p>
+
+      <div class="latest-post">
+        <p class="eyebrow">LATEST ENTRY · WORKING PRINCIPLE</p>
+        <a href="posts/create-defy-evolve.html">
+          Create. Defy. Evolve. →
+        </a>
+      </div>
+
     </article>
 
-  </div>
-</section>
+  </section>
 
-<section id="notes" class="closing">
-  <p class="eyebrow">A WORKING PRINCIPLE</p>
-  <h2>Stay curious.<br>Make something.<br><em>Pay attention.</em></h2>
-</section>
+
+  <!-- CLOSING -->
+
+  <section class="closing">
+    <p class="eyebrow">AN ONGOING PROCESS</p>
+    <h2>Always learning.<br><span>Always becoming.</span></h2>
+  </section>
 
 </main>
 
+
 <footer>
-  <a href="#" class="logo">The Ongoing Study<span>.</span></a>
+  <a href="index.html" class="logo">The Ongoing Study<span>.</span></a>
+
   <p>An archive of things learned, made, and observed.</p>
+
   <small>© 2026 Isys · An ongoing study.</small>
 </footer>
+
+
+<!-- DAILY QUOTE ROTATION -->
+
+<script>
+  const quotes = [
+    {
+      text: "The secret of getting ahead is getting started.",
+      author: "Mark Twain"
+    },
+    {
+      text: "It always seems impossible until it's done.",
+      author: "Nelson Mandela"
+    },
+    {
+      text: "Nothing will work unless you do.",
+      author: "Maya Angelou"
+    },
+    {
+      text: "Great things are done by a series of small things brought together.",
+      author: "Vincent van Gogh"
+    },
+    {
+      text: "The future depends on what you do today.",
+      author: "Mahatma Gandhi"
+    },
+    {
+      text: "Become who you are.",
+      author: "Friedrich Nietzsche"
+    },
+    {
+      text: "A year from now you may wish you had started today.",
+      author: "Karen Lamb"
+    },
+    {
+      text: "The only way out is through.",
+      author: "Robert Frost"
+    }
+  ];
+
+  // Use the local calendar date to select one quote per day.
+  const today = new Date();
+  const dateKey = today.getFullYear() * 10000
+                + (today.getMonth() + 1) * 100
+                + today.getDate();
+
+  const quoteIndex = dateKey % quotes.length;
+  const dailyQuote = quotes[quoteIndex];
+
+  document.getElementById("dailyQuote").textContent =
+    "“" + dailyQuote.text + "”";
+
+  document.getElementById("quoteCredit").textContent =
+    "— " + dailyQuote.author;
+</script>
 
 </body>
 </html>
