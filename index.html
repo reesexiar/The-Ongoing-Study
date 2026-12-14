@@ -1,15 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="An archive of things learned, made, and observed.">
+  <meta name="theme-color" content="#f7f7f3">
   <title>The Ongoing Study</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -32,11 +32,11 @@
 
   <section class="hero">
     <div class="hero-content">
-      <p class="eyebrow">NOTES · STUDIES · EXPERIMENTS · OBSERVATIONS</p>
+      <p class="eyebrow">Notes · Studies · Experiments · Observations</p>
 
       <h1>
-        A place for things<br>
-        learned, made,<br>
+        A place for things
+        learned, made,
         <span>and observed.</span>
       </h1>
 
@@ -45,7 +45,7 @@
         experiments, and the things worth looking at a little closer.
       </p>
 
-      <a href="#journal" class="text-link">Enter the journal ↘</a>
+      <a href="#journal" class="text-link">Enter the journal ↓</a>
     </div>
 
     <div class="hero-image">
@@ -58,7 +58,7 @@
   <!-- ABOUT -->
 
   <section class="intro">
-    <p class="eyebrow">ABOUT THIS SPACE</p>
+    <p class="eyebrow">About this space</p>
 
     <p>
       A personal notebook at the intersection of
@@ -71,7 +71,7 @@
   <!-- DAILY QUOTE -->
 
   <section class="daily-quote">
-    <p class="eyebrow">A THOUGHT FOR TODAY</p>
+    <p class="eyebrow">A thought for today</p>
 
     <blockquote id="dailyQuote">
       "The important thing is to keep exploring."
@@ -85,7 +85,7 @@
 
   <section id="journal" class="section journal">
 
-    <p class="eyebrow">A LIVING COLLECTION</p>
+    <p class="eyebrow">A living collection</p>
     <h2>From the journal</h2>
 
 
@@ -103,7 +103,7 @@
       </p>
 
       <div class="latest-post">
-        <p class="eyebrow">LATEST ENTRY · VISUAL STUDIES</p>
+        <p class="eyebrow">Latest entry · Visual Studies</p>
         <a href="posts/learning-to-look-closer.html">
           Learning to look closer →
         </a>
@@ -126,7 +126,7 @@
       </p>
 
       <div class="latest-post">
-        <p class="eyebrow">LATEST ENTRY · THE STUDY</p>
+        <p class="eyebrow">Latest entry · The Study</p>
         <a href="posts/notes-from-the-learning-process.html">
           Notes from the learning process →
         </a>
@@ -149,7 +149,7 @@
       </p>
 
       <div class="latest-post">
-        <p class="eyebrow">LATEST ENTRY · WORKING PRINCIPLE</p>
+        <p class="eyebrow">Latest entry · Working Principle</p>
         <a href="posts/create-defy-evolve.html">
           Create. Defy. Evolve. →
         </a>
@@ -163,7 +163,7 @@
   <!-- CLOSING -->
 
   <section class="closing">
-    <p class="eyebrow">AN ONGOING PROCESS</p>
+    <p class="eyebrow">An ongoing process</p>
     <h2>Always learning.<br><span>Always becoming.</span></h2>
   </section>
 
@@ -179,58 +179,72 @@
 </footer>
 
 
-<!-- DAILY QUOTE ROTATION -->
+<!-- DAILY QUOTE ROTATION
+     Pulls one quote per day from the free DummyJSON quotes API (no key needed).
+     The quote is chosen from the calendar day, so it changes every 24 hours
+     (at local midnight) and is the same all day. The result is cached in the
+     browser, and if the API is ever unreachable a small built-in list is used. -->
 
 <script>
-  const quotes = [
-    {
-      text: "The secret of getting ahead is getting started.",
-      author: "Mark Twain"
-    },
-    {
-      text: "It always seems impossible until it's done.",
-      author: "Nelson Mandela"
-    },
-    {
-      text: "Nothing will work unless you do.",
-      author: "Maya Angelou"
-    },
-    {
-      text: "Great things are done by a series of small things brought together.",
-      author: "Vincent van Gogh"
-    },
-    {
-      text: "The future depends on what you do today.",
-      author: "Mahatma Gandhi"
-    },
-    {
-      text: "Become who you are.",
-      author: "Friedrich Nietzsche"
-    },
-    {
-      text: "A year from now you may wish you had started today.",
-      author: "Karen Lamb"
-    },
-    {
-      text: "The only way out is through.",
-      author: "Robert Frost"
-    }
+(async function () {
+  const API = "https://dummyjson.com/quotes";
+  const CACHE_KEY = "ongoingStudyDailyQuote";
+
+  // Backup quotes, used only if the API can't be reached.
+  const FALLBACK = [
+    { quote: "Become who you are.", author: "Friedrich Nietzsche" },
+    { quote: "A year from now you may wish you had started today.", author: "Karen Lamb" },
+    { quote: "The best way out is always through.", author: "Robert Frost" },
+    { quote: "Great things are done by a series of small things brought together.", author: "Vincent van Gogh" },
+    { quote: "Nothing will work unless you do.", author: "Maya Angelou" },
+    { quote: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" }
   ];
 
-  // Use the local calendar date to select one quote per day.
-  const today = new Date();
-  const dateKey = today.getFullYear() * 10000
-                + (today.getMonth() + 1) * 100
-                + today.getDate();
+  const quoteEl  = document.getElementById("dailyQuote");
+  const creditEl = document.getElementById("quoteCredit");
 
-  const quoteIndex = dateKey % quotes.length;
-  const dailyQuote = quotes[quoteIndex];
+  function show(q) {
+    quoteEl.textContent  = "\u201C" + q.quote + "\u201D";
+    creditEl.textContent = "\u2014 " + q.author;
+  }
 
-  document.getElementById("dailyQuote").textContent =
-    "“" + dailyQuote.text + "”";
+  // Local calendar day, e.g. "2026-12-14", plus a running day count.
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+  const dayKey = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  const dayNumber = Math.floor(Date.UTC(y, m, d) / 86400000);
 
-  document.getElementById("quoteCredit").textContent =
-    "— " + dailyQuote.author;
+  // 1. Already fetched today? Reuse it.
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (cached && cached.day === dayKey && cached.quote) {
+      show(cached);
+      return;
+    }
+  } catch (e) { /* storage unavailable: carry on */ }
+
+  // 2. Otherwise ask the API (5 second timeout).
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+
+    // Find out how many quotes exist, then pick today's by day number.
+    const meta  = await (await fetch(API + "?limit=1&select=id", { signal: ctrl.signal })).json();
+    const total = meta.total || 100;
+    const id    = (dayNumber % total) + 1;
+    const data  = await (await fetch(API + "/" + id, { signal: ctrl.signal })).json();
+    clearTimeout(timer);
+
+    if (!data.quote || !data.author) throw new Error("Unexpected API response");
+
+    const todays = { day: dayKey, quote: data.quote, author: data.author };
+    show(todays);
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(todays)); } catch (e) {}
+  } catch (err) {
+    // 3. API down or blocked: use the built-in list (still changes daily).
+    show(FALLBACK[dayNumber % FALLBACK.length]);
+  }
+})();
 </script>
 
 </body>
