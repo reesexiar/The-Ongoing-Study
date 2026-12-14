@@ -315,3 +315,28 @@ footer p, footer small {
     align-items: flex-start;
   }
 }
+
+/* INDIVIDUAL PAGE TITLES */
+
+.section h1 {
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 300;
+  letter-spacing: -2.5px;
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.journal-section h3 {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.journal-section > a {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 11px;
+  border-bottom: 1px solid #929b85;
+  padding-bottom: 4px;
+}
+
